@@ -16,7 +16,8 @@ window.TriBodyI18n={t:k=>({orbitTitle:'3D 协同星盘',orbitHint:'拖拽旋转 
 window.agentOrbitState=(db,mode)=>{
  const parent=id=>/^D[1-4]$/.test(id)?'D':id;
  const open=t=>!['verified','done','cancelled'].includes(t.status);
- const events=db.messages.filter(m=>['send','monitor','report'].includes(m.flow)&&(mode==='all'||m.flow===mode)&&parent(m.sender)!==parent(m.receiver)&&window.AgentOrbitModels[parent(m.sender)]&&window.AgentOrbitModels[parent(m.receiver)]).map(m=>({source:parent(m.sender),target:parent(m.receiver),summary:m.content,kind:m.flow,status:'演示',at:m.ts,color:({send:'#62ceff',monitor:'#f4b454',report:'#59e4ab'})[m.flow],active:true}));
+ const recent=db.messages.filter(m=>{const age=Date.parse(db.updated_at)-Date.parse(m.ts);return age>=0&&age<=45*60000});
+ const events=recent.filter(m=>['send','monitor','report'].includes(m.flow)&&(mode==='all'||m.flow===mode)&&parent(m.sender)!==parent(m.receiver)&&window.AgentOrbitModels[parent(m.sender)]&&window.AgentOrbitModels[parent(m.receiver)]).map(m=>({source:parent(m.sender),target:parent(m.receiver),summary:m.content,kind:m.flow,status:'演示',at:m.ts,color:({send:'#62ceff',monitor:'#f4b454',report:'#59e4ab'})[m.flow],active:true}));
  const links=[...new Map(events.map(e=>[e.source+'|'+e.target+'|'+e.kind,e])).values()];
  return {is_demo:true,server_time:db.updated_at,events,links,nodes:Object.entries(window.AgentOrbitModels).map(([id,m])=>{const s=db.seats.find(s=>s.seat_id===id),tasks=db.tasks.filter(t=>parent(t.owner)===id&&open(t));return {...m,active:s?.status==='active',activity:(s?.status==='active'?'活跃':'空闲'),note:s?.now_text,provider:s?.harness||'',concurrent:tasks.length,satellites:id==='D'?db.seats.filter(s=>/^D[1-4]$/.test(s.seat_id)).map(s=>({id:s.seat_id,label:s.name})):[]}})};
 };
