@@ -4,7 +4,7 @@
 
 多 Harness 智能体协同编排、任务监督与可视化平台。面向 Claude Code、Codex CLI、Gemini CLI 及其他 Harness 的统一工作台。
 
-[网页预览（GitHub Pages 启用后可访问）](https://cheeee00.github.io/agent-orbit/) · V0.4
+[网页预览（GitHub Pages 启用后可访问）](https://cheeee00.github.io/agent-orbit/) · V0.5
 
 > 当前是独立的静态 UI 原型，所有会话、任务、消息、资源指标均为模拟数据，不连接真实 Harness、GPU 或数据库。星盘直接基于 TriBody 原始 `web/orbit.js` Canvas 三维投影引擎改造，支持多席位、飞船、卫星及分类通信。交互行为和界面以目标工作台设计为基准。
 
@@ -26,7 +26,7 @@ A（用户专属代理）负责理解需求、建档和直接派发；A-fork（�
 
 全部链路、任务派发、执行监督、进展反馈。静态 README 图不可点击切换；网页预览中可交互切换。
 
-## V0.4 网页原型
+## V0.5 网页原型
 
 - 会话星盘与列表、任务与 GPU、需求链路、消息流。
 - Jarvis 飞船、水滴、TARS、Endurance 永恒号、死星、千年隼号六种形象切换及星盘控制。
@@ -38,7 +38,7 @@ A（用户专属代理）负责理解需求、建档和直接派发；A-fork（�
 
 `demo/data.js` 为浏览器读取的结构化合成快照；`demo/seed.sql` 可初始化本地 SQLite 演示数据库，包含会话、需求、目标、任务、派发、消息、执行事件、验收和结果等关联表。运行 `sqlite3 demo.db < demo/seed.sql` 即可建立本地示例库。Pages 不运行 SQLite 后端，网页读取的是相同示例数据的静态快照。
 
-14 个席位、6 条需求、6 个目标、6 个任务、25 条事件、21 条消息、7 条派发、1 条验收、6 个数据版本和 2 组模拟 GPU；所有值为虚构样例。
+14 个席位、96 条需求、96 个目标、120 个任务、667 条事件、456 条消息、148 条派发、94 条验收、6 个数据版本（142 条明细）、69 条速度/显存和 24 条评测记录、2 组模拟 GPU；所有值为虚构样例。
 
 ## 界面设计
 
@@ -52,6 +52,6 @@ A（用户专属代理）负责理解需求、建档和直接派发；A-fork（�
 
 UI 设计及轨道可视化参考 [TriBody-Agents](https://github.com/AFangTeam/TriBody-Agents)。
 
-TriBody-Agents — MIT License, Copyright (c) 2026 AFangTeam. 原始许可证见 [licenses/TriBody-Agents-MIT.txt](licenses/TriBody-Agents-MIT.txt)。V0.4 直接改造上游 `web/orbit.js`（原始 blob `c87f7036b919de433914c36271cae84af59948a4`），保留原始 Canvas 投影、深度排序、光流、卫星、相机与调度机制。适配层为 `web/adapter.js`，完整原始 MIT 许可随项目提供。
+TriBody-Agents — MIT License, Copyright (c) 2026 AFangTeam. 原始许可证见 [licenses/TriBody-Agents-MIT.txt](licenses/TriBody-Agents-MIT.txt)。V0.5 直接改造上游 `web/orbit.js`（原始 blob `c87f7036b919de433914c36271cae84af59948a4`），保留原始 Canvas 投影、深度排序、光流、卫星、相机与调度机制。适配层为 `web/adapter.js`，完整原始 MIT 许可随项目提供。
 
 AgentOrbit 是独立项目，自身代码许可证尚未确定。本仓库不包含公司内部文档、真实业务数据或凭证。
