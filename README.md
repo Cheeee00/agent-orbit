@@ -4,7 +4,7 @@
 
 多 Harness 智能体协同编排、任务监督与可视化平台。面向 Claude Code、Codex CLI、Gemini CLI 及其他 Harness 的统一工作台。
 
-[网页预览（GitHub Pages 启用后可访问）](https://cheeee00.github.io/agent-orbit/) · V0.2
+[网页预览（GitHub Pages 启用后可访问）](https://cheeee00.github.io/agent-orbit/) · V0.4
 
 > 当前是独立的静态 UI 原型，所有会话、任务、消息、资源指标均为模拟数据，不连接真实 Harness、GPU 或数据库。星盘直接基于 TriBody 原始 `web/orbit.js` Canvas 三维投影引擎改造，支持多席位、飞船、卫星及分类通信。交互行为和界面以目标工作台设计为基准。
 
@@ -26,10 +26,10 @@ A（用户专属代理）负责理解需求、建档和直接派发；A-fork（�
 
 全部链路、任务派发、执行监督、进展反馈。静态 README 图不可点击切换；网页预览中可交互切换。
 
-## V0.2 网页原型
+## V0.4 网页原型
 
 - 会话星盘与列表、任务与 GPU、需求链路、消息流。
-- Jarvis 飞船、水滴、TARS 形象切换及星盘控制。
+- Jarvis 飞船、水滴、TARS、Endurance 永恒号、死星、千年隼号六种形象切换及星盘控制。
 - 模拟数据及明暗主题；不执行真实任务。
 
 静态网站无需构建步骤。使用 `python -m http.server 8000` 可在本地访问；GitHub Pages 直接加载相对路径下的脚本。GitHub Pages 使用 main 分支、根目录发布。
@@ -40,6 +40,10 @@ A（用户专属代理）负责理解需求、建档和直接派发；A-fork（�
 
 14 个席位、6 条需求、6 个目标、6 个任务、25 条事件、21 条消息、7 条派发、1 条验收、6 个数据版本和 2 组模拟 GPU；所有值为虚构样例。
 
+## 界面设计
+
+工作台样式参考 [claude-design-style](https://github.com/catyiqian/claude-design-style)，采用暖白、陶土橙、衬线标题及克制的圆角与留白。为保持轨道场景的语义辨识度，星盘继续采用深色背景与原有信息流颜色。影视形象为自主绘制的简化示意，非官方模型或贴图；六种外观共用 A 席位。
+
 ## 后续架构
 
 通用工作台 → 统一任务及事件模型 → Harness Adapter → Claude Code / Codex CLI / Gemini CLI / 其他 Harness。适配器及真实调度、任务台账和监督闭环均待实现。
@@ -48,6 +52,6 @@ A（用户专属代理）负责理解需求、建档和直接派发；A-fork（�
 
 UI 设计及轨道可视化参考 [TriBody-Agents](https://github.com/AFangTeam/TriBody-Agents)。
 
-TriBody-Agents — MIT License, Copyright (c) 2026 AFangTeam. 原始许可证见 [licenses/TriBody-Agents-MIT.txt](licenses/TriBody-Agents-MIT.txt)。V0.2 直接改造上游 `web/orbit.js`（原始 blob `c87f7036b919de433914c36271cae84af59948a4`），保留原始 Canvas 投影、深度排序、光流、卫星、相机与调度机制。适配层为 `web/adapter.js`，完整原始 MIT 许可随项目提供。
+TriBody-Agents — MIT License, Copyright (c) 2026 AFangTeam. 原始许可证见 [licenses/TriBody-Agents-MIT.txt](licenses/TriBody-Agents-MIT.txt)。V0.4 直接改造上游 `web/orbit.js`（原始 blob `c87f7036b919de433914c36271cae84af59948a4`），保留原始 Canvas 投影、深度排序、光流、卫星、相机与调度机制。适配层为 `web/adapter.js`，完整原始 MIT 许可随项目提供。
 
 AgentOrbit 是独立项目，自身代码许可证尚未确定。本仓库不包含公司内部文档、真实业务数据或凭证。
