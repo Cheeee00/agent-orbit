@@ -4,7 +4,7 @@
 
 多 Harness 智能体协同编排、任务监督与可视化平台。面向 Claude Code、Codex CLI、Gemini CLI 及其他 Harness 的统一工作台。
 
-[网页预览（GitHub Pages 启用后可访问）](https://cheeee00.github.io/agent-orbit/) · V0.6
+[网页预览 · GitHub Pages](https://orange0323.github.io/agent-orbit/#orbit) · V0.6
 
 > 当前是独立的静态 UI 原型，所有会话、任务、消息、资源指标均为模拟数据，不连接真实 Harness、GPU 或数据库。星盘直接基于 TriBody 原始 `web/orbit.js` Canvas 三维投影引擎改造，支持多席位、飞船、卫星及分类通信。交互行为和界面以目标工作台设计为基准。
 
@@ -16,15 +16,11 @@ A（用户专属代理）负责理解需求、建档和直接派发；A-fork（�
 
 ## 协同星盘
 
-![协同星盘信息流](docs/orbit-information-flow.svg)
+[![协同星盘信息流 · 点击进入交互星盘](docs/orbit-information-flow.svg)](https://orange0323.github.io/agent-orbit/#orbit)
 
 蓝色：任务派发；橙色：执行监督；绿色：进展反馈。实际运行时光束应来自可追踪的真实事件。上图为设计示意。
 
-### 四种显示状态
-
-![四种信息流显示状态](docs/orbit-four-modes.svg)
-
-全部链路、任务派发、执行监督、进展反馈。静态 README 图不可点击切换；网页预览中可交互切换。
+点击上方星盘进入 [交互演示](https://orange0323.github.io/agent-orbit/#orbit)，可切换全部链路、任务派发、执行监督、进展反馈四种状态，以及六种用户代理形象。
 
 ## V0.6 网页原型
 
