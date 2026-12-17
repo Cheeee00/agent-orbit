@@ -669,9 +669,57 @@
       }
 
       function drawAvatar(p){
-        ctx.save();ctx.translate(p.x,p.y);const k=Math.max(.72,p.r/25);ctx.scale(k,k);if(avatar!=='tars')ctx.rotate(-.20);
+        ctx.save();ctx.translate(p.x,p.y);const k=Math.max(.72,p.r/25);ctx.scale(k,k);if(!['tars','endurance','deathstar'].includes(avatar))ctx.rotate(-.20);
         const g=ctx.createLinearGradient(0,-20,0,20);g.addColorStop(0,'#f4faff');g.addColorStop(.38,'#a6bed3');g.addColorStop(.55,'#263a51');g.addColorStop(.78,'#dcebf7');g.addColorStop(1,'#546b83');ctx.fillStyle=g;ctx.strokeStyle='#c4e3fa';ctx.lineWidth=1;
         if(avatar==='drop'){ctx.beginPath();ctx.moveTo(-30,0);ctx.bezierCurveTo(-30,-24,0,-24,37,0);ctx.bezierCurveTo(0,24,-30,24,-30,0);ctx.fill();ctx.stroke();}
+        else if(avatar==='endurance'){
+          // Interstellar-inspired rotating twelve-module ring, articulated central docking hub.
+          ctx.rotate(-.32);ctx.scale(1,.76);ctx.rotate(clock/28000);
+          ctx.strokeStyle='#778b9c';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,23,0,Math.PI*2);ctx.stroke();
+          ctx.strokeStyle='#dbe3e7';ctx.lineWidth=1.1;ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.arc(0,0,28,0,Math.PI*2);ctx.stroke();
+          for(let i=0;i<12;i++){ctx.save();ctx.rotate(i*Math.PI/6);ctx.translate(0,-24);
+            ctx.fillStyle='#405163';ctx.fillRect(-6,-5,12,12);
+            ctx.fillStyle=i%3===0?'#b9c8d2':'#e0e1da';ctx.fillRect(-6,-8,12,12);
+            ctx.strokeStyle='#556778';ctx.lineWidth=.8;ctx.strokeRect(-6,-8,12,12);
+            ctx.fillStyle='#738796';ctx.fillRect(-4,-6,8,2);ctx.fillRect(-4,1,8,2);
+            ctx.fillStyle='#74cbe6';if(i%3===0)ctx.fillRect(-2,-2,4,2);
+            ctx.restore();
+          }
+          for(let i=0;i<4;i++){ctx.save();ctx.rotate(i*Math.PI/2);ctx.fillStyle='#a3b2be';ctx.fillRect(-1.5,-19,3,18);ctx.restore();}
+          ctx.fillStyle='#e2e5df';ctx.strokeStyle='#566c7c';ctx.beginPath();ctx.arc(0,0,6.5,0,Math.PI*2);ctx.fill();ctx.stroke();
+          ctx.fillStyle='#374c5d';ctx.fillRect(-3,-3,6,6);
+        }
+        else if(avatar==='deathstar'){
+          // Star Wars-inspired battle station: equatorial trench and recessed circular dish.
+          const rad=29,light=ctx.createRadialGradient(-13,-16,2,0,0,rad);
+          light.addColorStop(0,'#f1f2ee');light.addColorStop(.48,'#a5adb4');light.addColorStop(.83,'#687480');light.addColorStop(1,'#303d4c');
+          ctx.fillStyle=light;ctx.beginPath();ctx.arc(0,0,rad,0,Math.PI*2);ctx.fill();
+          ctx.save();ctx.beginPath();ctx.arc(0,0,rad,0,Math.PI*2);ctx.clip();
+          ctx.strokeStyle='#3a4654';ctx.lineWidth=2.2;ctx.beginPath();ctx.ellipse(0,0,29,7,-.12,0,Math.PI);ctx.stroke();
+          ctx.lineWidth=.7;ctx.strokeStyle='#c4cbd0';ctx.beginPath();ctx.ellipse(0,0,29,8,-.12,0,Math.PI);ctx.stroke();
+          ctx.strokeStyle='#65727e88';ctx.lineWidth=.55;
+          for(let i=-24;i<=24;i+=6){ctx.beginPath();ctx.ellipse(0,i,Math.sqrt(rad*rad-i*i),2.5,0,0,Math.PI*2);ctx.stroke();}
+          for(let i=0;i<7;i++){let a=i*.7;ctx.beginPath();ctx.ellipse(0,0,rad,rad*.32,a,0,Math.PI*2);ctx.stroke();}
+          ctx.translate(-10,-13);ctx.rotate(-.35);ctx.scale(1,.76);
+          const dish=ctx.createRadialGradient(1,2,0,0,0,10);dish.addColorStop(0,'#34404d');dish.addColorStop(.7,'#697985');dish.addColorStop(1,'#c3cbd0');
+          ctx.fillStyle=dish;ctx.strokeStyle='#b9c3c9';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,10,0,Math.PI*2);ctx.fill();ctx.stroke();
+          ctx.strokeStyle='#46525e';for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(9*Math.cos(i*Math.PI/4),9*Math.sin(i*Math.PI/4));ctx.stroke();}
+          ctx.restore();
+        }
+        else if(avatar==='falcon'){
+          // Millennium Falcon-inspired saucer hull, twin forward mandibles and offset cockpit.
+          ctx.fillStyle='#4c5d6b';ctx.beginPath();ctx.ellipse(2,3,24,22,0,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle=g;ctx.strokeStyle='#a5b4bf';ctx.lineWidth=.9;
+          ctx.beginPath();ctx.ellipse(1,0,24,22,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+          for(const sign of [-1,1]){ctx.beginPath();[[-14,sign*5],[-38,sign*6],[-38,sign*15],[-12,sign*19]].forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();ctx.stroke();}
+          ctx.fillStyle='#98a3ac';ctx.fillRect(-24,13,21,8);ctx.strokeRect(-24,13,21,8);
+          ctx.fillStyle='#c5d1d9';ctx.beginPath();ctx.ellipse(-24,17,7,5,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#25475a';ctx.fillRect(-29,15,5,4);
+          ctx.strokeStyle='#5c6c7a';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(1,0,14,0,Math.PI*2);ctx.stroke();
+          for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(1+14*Math.cos(a),14*Math.sin(a));ctx.lineTo(1+22*Math.cos(a),20*Math.sin(a));ctx.stroke();}
+          ctx.fillStyle='#596b7a';for(let i=0;i<5;i++){ctx.fillRect(7+i*2,-11,1.4,4);ctx.fillRect(7+i*2,7,1.4,4);}
+          ctx.fillStyle='#b8c7d0';ctx.beginPath();ctx.ellipse(-4,-8,5,4,-.4,0,Math.PI*2);ctx.fill();ctx.stroke();
+          ctx.strokeStyle='#70ddff';ctx.lineWidth=3.4;ctx.beginPath();ctx.ellipse(1,0,24,18,0,-.88,.88);ctx.stroke();
+        }
         else if(avatar==='tars'){
           // Gemini TARS source geometry: four .19 × 1.05 × .26 slabs,
           // center spacing .23; blue .08 × .14 × .27 status panels at y=.24.
