@@ -35,7 +35,7 @@
       const models = JSON.parse(JSON.stringify(options.models || DEFAULT_MODELS));
       const coreId = 'A-fork';
       const userId = 'A';
-      let avatar = options.avatar || 'ship';
+      let avatar = options.avatar || 'tars';
       const lifetime = new AbortController();
 
       root.classList.add('orbit-view');
@@ -720,6 +720,11 @@
           ctx.fillStyle='#b8c7d0';ctx.beginPath();ctx.ellipse(-4,-8,5,4,-.4,0,Math.PI*2);ctx.fill();ctx.stroke();
           ctx.strokeStyle='#70ddff';ctx.lineWidth=3.4;ctx.beginPath();ctx.ellipse(1,0,24,18,0,-.88,.88);ctx.stroke();
         }
+        else if(avatar==='tars' && window.AgentOrbitTars){
+          const activity=state?.nodes?.find(n=>n.id===userId)?.activity||'空闲';
+          const frame=window.AgentOrbitTars.frame(clock/1000,activity,yaw,pitch,!!state?.is_demo);
+          ctx.drawImage(frame,-45,-45,90,90);
+        }
         else if(avatar==='tars'){
           // Gemini TARS source geometry: four .19 × 1.05 × .26 slabs,
           // center spacing .23; blue .08 × .14 × .27 status panels at y=.24.
@@ -727,7 +732,8 @@
           const faces=[], localYaw=yaw+.48, localPitch=pitch+.10;
           const cy=Math.cos(localYaw),sy=Math.sin(localYaw),cp=Math.cos(localPitch),sp=Math.sin(localPitch);
           const K=61;
-          const thinking=state?.nodes?.find(n=>n.id===userId)?.activity==='思考';
+          const node=state?.nodes?.find(n=>n.id===userId); const thinking=node?.activity==='思考'||(state?.is_demo&&node?.active&&clock/1000%8<4);const active=!!node?.active;
+          ctx.translate(0,Math.sin(clock/1000*1.35)*3);
           function box(cx,yy,zz,ww,hh,dd,turn,colors){
             const vertices=[];
             for(let i=0;i<8;i++){
@@ -741,7 +747,7 @@
             });
           }
           for(let i=0;i<4;i++){
-            const phase=clock/1000,turn=Math.sin(phase*(thinking?4.5:1.1)+i*.55)*(thinking?.22:.04),cx=(i-1.5)*.23;
+            const phase=clock/1000,turn=Math.sin(phase*(thinking?4.5:active?2.2:1.1)+i*.55)*(thinking?.22:active?.1:.04),cx=(i-1.5)*.23;
             box(cx,0,0,.19,1.05,.26,turn,['#8294a9','#415367','#5c7088','#27394d','#263649','#c6d4e0']);
             if(i===1||i===2)box(cx,.24,0,.08,.14,.27,turn,['#48c8f8','#36aee8','#3b91c1','#2876a9','#1b557c','#a0eaff']);
           }
@@ -896,7 +902,7 @@
 
       function targetFrameMs() {
         if (drag || Math.abs(velocity) + Math.abs(tiltVelocity) > 0.00002) return 16;
-        if (windowFocused) return hasActivity() ? 33 : 50;
+        if (windowFocused || (avatar==='tars' && matchMedia('(pointer: coarse)').matches)) return hasActivity() ? 33 : 50;
         return hasActivity() ? 250 : 1000;
       }
 
@@ -1009,6 +1015,7 @@
       const mo = new MutationObserver(() => invalidate());
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       window.addEventListener('tribody-lang', renderLabels,{signal:lifetime.signal});
+      window.addEventListener('agent-orbit-tars-ready',invalidate,{signal:lifetime.signal});
 
       window.addEventListener('focus', () => {
         windowFocused = true;
