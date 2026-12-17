@@ -669,10 +669,37 @@
       }
 
       function drawAvatar(p){
-        ctx.save();ctx.translate(p.x,p.y);const k=p.r/28;ctx.scale(k,k);ctx.rotate(-.20);
+        ctx.save();ctx.translate(p.x,p.y);const k=Math.max(.72,p.r/25);ctx.scale(k,k);if(avatar!=='tars')ctx.rotate(-.20);
         const g=ctx.createLinearGradient(0,-20,0,20);g.addColorStop(0,'#f4faff');g.addColorStop(.38,'#a6bed3');g.addColorStop(.55,'#263a51');g.addColorStop(.78,'#dcebf7');g.addColorStop(1,'#546b83');ctx.fillStyle=g;ctx.strokeStyle='#c4e3fa';ctx.lineWidth=1;
         if(avatar==='drop'){ctx.beginPath();ctx.moveTo(-30,0);ctx.bezierCurveTo(-30,-24,0,-24,37,0);ctx.bezierCurveTo(0,24,-30,24,-30,0);ctx.fill();ctx.stroke();}
-        else if(avatar==='tars'){for(let i=0;i<4;i++){ctx.fillStyle=g;ctx.fillRect(-23+i*12,-23,10,46);ctx.strokeRect(-23+i*12,-23,10,46);if(i===1||i===2){ctx.fillStyle='#52ceff';ctx.fillRect(-20+i*12,-12,4,7);}}}
+        else if(avatar==='tars'){
+          // Gemini TARS source geometry: four .19 × 1.05 × .26 slabs,
+          // center spacing .23; blue .08 × .14 × .27 status panels at y=.24.
+          // Draw the solid geometry through a local 3D camera, using TriBody's Canvas.
+          const faces=[], localYaw=yaw+.48, localPitch=pitch+.10;
+          const cy=Math.cos(localYaw),sy=Math.sin(localYaw),cp=Math.cos(localPitch),sp=Math.sin(localPitch);
+          const K=61;
+          const thinking=state?.nodes?.find(n=>n.id===userId)?.activity==='思考';
+          function box(cx,yy,zz,ww,hh,dd,turn,colors){
+            const vertices=[];
+            for(let i=0;i<8;i++){
+              const x=(i&1?1:-1)*ww/2, y=yy+(i&2?1:-1)*hh/2, z=zz+(i&4?1:-1)*dd/2;
+              const X=cx+x*Math.cos(turn)-y*Math.sin(turn),Y=x*Math.sin(turn)+y*Math.cos(turn);
+              const a=X*cy+z*sy, b=-X*sy+z*cy;
+              vertices.push({x:a*K,y:-(Y*cp-b*sp)*K,z:Y*sp+b*cp});
+            }
+            [[0,1,3,2],[4,6,7,5],[0,2,6,4],[1,5,7,3],[0,4,5,1],[2,3,7,6]].forEach((f,i)=>{
+              const v=f.map(k=>vertices[k]);faces.push({v,depth:v.reduce((sum,p)=>sum+p.z,0)/4,color:colors[i]});
+            });
+          }
+          for(let i=0;i<4;i++){
+            const phase=clock/1000,turn=Math.sin(phase*(thinking?4.5:1.1)+i*.55)*(thinking?.22:.04),cx=(i-1.5)*.23;
+            box(cx,0,0,.19,1.05,.26,turn,['#8294a9','#415367','#5c7088','#27394d','#263649','#c6d4e0']);
+            if(i===1||i===2)box(cx,.24,0,.08,.14,.27,turn,['#48c8f8','#36aee8','#3b91c1','#2876a9','#1b557c','#a0eaff']);
+          }
+          faces.sort((a,b)=>b.depth-a.depth);
+          for(const f of faces){ctx.beginPath();f.v.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.closePath();ctx.fillStyle=f.color;ctx.fill();ctx.strokeStyle='#0b1727';ctx.lineWidth=.6;ctx.stroke();}
+        }
         else {ctx.beginPath();[[-33,0],[-4,-14],[20,-18],[31,-8],[20,0],[31,10],[17,18],[-5,12]].forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(-8,-1,12,6,0,0,Math.PI*2);ctx.fillStyle='#247cae';ctx.fill();ctx.strokeStyle='#6de9ff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(23,-9);ctx.lineTo(37,-9);ctx.moveTo(23,9);ctx.lineTo(37,9);ctx.stroke();}
         ctx.restore();
       }
